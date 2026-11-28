@@ -1,3 +1,11 @@
 /build
 /.vscode
 *.exe
+*.o
+*.obj
+*.pdb
+*.dll
+*.log
+.vscode/ipch/
+.vscode/.browse.VC.db
+cmake-build-*/
