@@ -4,9 +4,10 @@
 
 #include "qnet/ipv4_parser.hpp"
 #include "qnet/tcp_parser.hpp"
+#include "qnet/udp_parser.hpp"
 
 void IPv4Parser::parse(const unsigned char* data,std::size_t length){
-    if(length<20){
+    if(data == nullptr || length<20){
         std::cout << "Invalid Ipv4 packet" <<'\n';
         return;
     }
@@ -55,7 +56,8 @@ void IPv4Parser::parse(const unsigned char* data,std::size_t length){
         //std::cout <<"TCP";
         TCPParser::parse(data+headerLength,totalLength-headerLength);
     else if (protocol==17)
-        std::cout << "UDP";
+        //std::cout << "UDP";
+        UDPParser::parse(data+headerLength,totalLength-headerLength);
     else if (protocol==1)
         std::cout << "ICMP";
     else
