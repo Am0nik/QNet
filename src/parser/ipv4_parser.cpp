@@ -3,6 +3,7 @@
 #include <cstdint>
 
 #include "qnet/ipv4_parser.hpp"
+#include "qnet/tcp_parser.hpp"
 
 void IPv4Parser::parse(const unsigned char* data,std::size_t length){
     if(length<20){
@@ -51,7 +52,8 @@ void IPv4Parser::parse(const unsigned char* data,std::size_t length){
 
     std::cout << "\nProtocol:";
     if (protocol==6)
-        std::cout <<"TCP";
+        //std::cout <<"TCP";
+        TCPParser::parse(data+headerLength,totalLength-headerLength);
     else if (protocol==17)
         std::cout << "UDP";
     else if (protocol==1)
