@@ -4,6 +4,7 @@
 
 #include "qnet/ethernet_parser.hpp"
 #include "qnet/ipv4_parser.hpp"
+#include "qnet/ipv6_parser.hpp"
 
 void EthernetParser::parse(const unsigned char* data,std::size_t length){
     if(length<14){
@@ -44,6 +45,9 @@ void EthernetParser::parse(const unsigned char* data,std::size_t length){
         return;
     }else if(etherType == 0x86DD){
         std::cout << " (IPv6)";
+        std::cout << std::dec << '\n';
+        IPv6Parser::parse(data+14,length-14);
+        //std::cout << " (IPv6)";
     }else if(etherType == 0x0806){
         std::cout << " (ARP)";
     }else if(etherType == 0x8100){
