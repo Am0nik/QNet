@@ -3,6 +3,7 @@
 #include <cstdint>
 
 #include "qnet/udp_parser.hpp"
+#include "qnet/dns_parser.hpp"
 
 void UDPParser::parse(const unsigned char* data,std::size_t length){
     if(data == nullptr || length < 8){
@@ -19,6 +20,10 @@ void UDPParser::parse(const unsigned char* data,std::size_t length){
     if (headerLength < 8 || headerLength > length){
         std::cout << "UDP packet invalid!" << '\n';
         return;
+    }
+
+    if (sourcePort == 53 || destinationPort == 53) {
+        DNSParser::parse(data + 8, headerLength - 8);
     }
 
     std::cout << "UDP Datagram" << '\n';
